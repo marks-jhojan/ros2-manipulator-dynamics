@@ -1,0 +1,64 @@
+reference_generator_node:
+  ros__parameters:
+    simulation_mode: inverse
+    timer_period: 0.02
+
+    offsets_deg: [0.0, 20.0, -20.0, 10.0]
+    amplitudes_deg: [25.0, 18.0, 15.0, 10.0]
+    angular_frequencies: [0.35, 0.45, 0.55, 0.65]
+    phase_offsets: [0.0, 0.7, 1.4, 2.1]
+
+    # En modo directo estos son torques de excitación pequeños.
+    # La compensación de gravedad y la estabilización se aplican
+    # dentro de forward_dynamics_node.
+    direct_torque_bias: [0.0, 0.0, 0.0, 0.0]
+    direct_torque_amplitudes: [0.10, 0.20, 0.10, 0.04]
+
+inverse_dynamics_node:
+  ros__parameters:
+    simulation_mode: inverse
+    gravity: 9.81
+
+    masses: [2.0, 1.6, 1.2, 0.8]
+    lengths: [0.25, 0.30, 0.22, 0.18]
+    inertias: [0.060, 0.050, 0.030, 0.020]
+    damping: [0.12, 0.10, 0.08, 0.05]
+
+    kp: [18.0, 22.0, 16.0, 8.0]
+    kd: [5.0, 5.0, 3.5, 1.8]
+    maximum_torque: [20.0, 18.0, 12.0, 6.0]
+
+forward_dynamics_node:
+  ros__parameters:
+    simulation_mode: inverse
+    timer_period: 0.02
+    gravity: 9.81
+
+    masses: [2.0, 1.6, 1.2, 0.8]
+    lengths: [0.25, 0.30, 0.22, 0.18]
+    inertias: [0.060, 0.050, 0.030, 0.020]
+    damping: [0.12, 0.10, 0.08, 0.05]
+
+    initial_positions_deg: [0.0, 20.0, -20.0, 10.0]
+
+    maximum_joint_velocity: [2.5, 2.2, 2.0, 1.8]
+    maximum_joint_acceleration: [8.0, 7.0, 6.0, 5.0]
+
+    joint_min_deg: [-90.0, -30.0, -80.0, -60.0]
+    joint_max_deg: [90.0, 80.0, 80.0, 60.0]
+
+    direct_hold_kp: [0.8, 2.0, 1.2, 0.5]
+    direct_hold_kd: [0.35, 0.8, 0.5, 0.25]
+
+    maximum_trajectory_points: 1500
+
+visualizer_3d_node:
+  ros__parameters:
+    update_period: 0.05
+    maximum_trajectory_points: 1500
+    lengths: [0.25, 0.30, 0.22, 0.18]
+
+plotter_node:
+  ros__parameters:
+    update_period: 0.10
+    maximum_history_points: 1000
